@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OUT CHECK — Tesla Report Flow Prototype</title>
+    <meta
+      name="description"
+      content="A faster OUT CHECK report flow prototype with returning-customer access, simplified checkout, report-ready actions, and buyer summary."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#app">Skip to content</a>
+
+    <header class="site-header" data-app-header>
+      <div class="shell header-shell">
+        <button class="brand" type="button" data-action="go-home" aria-label="Go to home">
+          <span class="brand-mark">OC</span>
+          <span>
+            <strong>OUT CHECK</strong>
+            <small>by Only Used Tesla</small>
+          </span>
+        </button>
+
+        <nav class="marketing-nav" aria-label="Main navigation" data-marketing-nav>
+          <a href="#how-it-works">How it works</a>
+          <a href="#inside">What’s inside</a>
+          <button class="link-button" type="button" data-action="show-my-reports">My Reports</button>
+        </nav>
+
+        <div class="app-status" data-app-status hidden>
+          <span class="status-pill">Connected ✓</span>
+          <button class="button button-ghost button-small" type="button" data-action="show-my-reports">My Reports</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="app">
+      <!-- HOME / LANDING -->
+      <section class="screen is-active" data-screen="home">
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Private-party Tesla sales, simplified</p>
+            <h1>Generate a buyer-friendly Tesla report in minutes.</h1>
+            <p class="hero-subtitle">
+              OUT CHECK turns connected Tesla data into a shareable report with battery health,
+              warranty status, service signals, alerts, ownership checks, and clear buyer questions.
+            </p>
+
+            <div class="hero-actions">
+              <button class="button button-primary" type="button" data-action="start-buy-flow">
+                Get OUT CHECK Report — $5
+              </button>
+              <button class="button button-secondary" type="button" data-action="start-access-flow">
+                Already purchased? Access My Reports
+              </button>
+            </div>
+
+            <div class="trust-note" role="note">
+              <span aria-hidden="true">🔒</span>
+              <p>
+                You’ll sign in securely on Tesla.com. We never see your Tesla password, and you’ll
+                return here after connection.
+              </p>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Sample report summary">
+            <div class="phone-frame">
+              <div class="phone-header"></div>
+              <div class="report-preview-card">
+                <p class="mini-label">Report ready</p>
+                <h2>2020 Tesla Model 3</h2>
+                <ul class="mini-checklist">
+                  <li><span class="dot good"></span> Battery health available</li>
+                  <li><span class="dot warning"></span> Warranty expired</li>
+                  <li><span class="dot review"></span> Recent alerts found</li>
+                  <li><span class="dot good"></span> Share link ready</li>
+                </ul>
+                <div class="mini-actions">
+                  <span>Copy Link</span>
+                  <span>Email</span>
+                  <span>PDF</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="shell section-grid" id="how-it-works">
+          <article class="info-card">
+            <span class="step-badge">1</span>
+            <h3>Connect Tesla</h3>
+            <p>Use a same-tab Tesla login redirect so mobile users do not see a browser pop-up warning.</p>
+          </article>
+          <article class="info-card">
+            <span class="step-badge">2</span>
+            <h3>Select vehicle</h3>
+            <p>Show vehicle year, model, nickname, and VIN ending so users know exactly what they picked.</p>
+          </article>
+          <article class="info-card">
+            <span class="step-badge">3</span>
+            <h3>Share report</h3>
+            <p>Show copy, email, and PDF actions immediately after the report is generated.</p>
+          </article>
+        </div>
+
+        <div class="shell" id="inside">
+          <section class="value-section">
+            <div>
+              <p class="eyebrow">What buyers see first</p>
+              <h2>Lead with a plain-English Buyer Summary.</h2>
+              <p>
+                The report should immediately answer: what matters, what looks good, and what should
+                the buyer ask the seller before purchase?
+              </p>
+            </div>
+            <div class="summary-list compact">
+              <div class="summary-row good"><strong>Good</strong><span>Battery health pulled successfully</span></div>
+              <div class="summary-row warning"><strong>Warning</strong><span>Basic warranty appears expired</span></div>
+              <div class="summary-row review"><strong>Review</strong><span>Recent alerts need seller explanation</span></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- CONNECT TESLA -->
+      <section class="screen" data-screen="connect">
+        <div class="shell narrow-shell">
+          <button class="back-button" type="button" data-action="go-home">← Back</button>
+
+          <div class="panel centered-panel">
+            <div class="icon-circle">🔒</div>
+            <p class="eyebrow">Secure Tesla connection</p>
+            <h1>Connect your Tesla account</h1>
+            <p>
+              We’ll send you to Tesla.com in this same tab. After you sign in, Tesla returns you to
+              OUT CHECK so you can continue.
+            </p>
+
+            <div class="callout success">
+              <strong>No pop-up window.</strong>
+              <span>This avoids the mobile “allow pop-up?” warning that slows users down.</span>
+            </div>
+
+            <button class="button button-primary button-full" type="button" data-action="simulate-tesla-login">
+              Continue securely with Tesla
+            </button>
+            <p class="fine-print">
+              Prototype note: this button simulates the OAuth return. In production, redirect to your
+              Tesla OAuth start endpoint.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MY REPORTS -->
+      <section class="screen" data-screen="myReports">
+        <div class="shell app-shell">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Welcome back</p>
+              <h1>My Reports</h1>
+              <p>Previously purchased reports linked to this account are shown here.</p>
+            </div>
+            <button class="button button-secondary" type="button" data-action="start-buy-flow-authenticated">
+              Buy New Report
+            </button>
+          </div>
+
+          <div class="report-list" data-report-list></div>
+
+          <div class="panel empty-panel" data-empty-reports hidden>
+            <h2>No reports found</h2>
+            <p>
+              We did not find any purchased reports linked to this Tesla account. You can recover a
+              report by purchase email or buy a new report.
+            </p>
+            <div class="button-row">
+              <button class="button button-primary" type="button" data-action="show-recover">Recover by Email</button>
+              <button class="button button-secondary" type="button" data-action="start-buy-flow-authenticated">Buy New Report</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RECOVER BY EMAIL -->
+      <section class="screen" data-screen="recover">
+        <div class="shell narrow-shell">
+          <button class="back-button" type="button" data-action="show-my-reports">← Back to My Reports</button>
+
+          <div class="panel centered-panel">
+            <div class="icon-circle">✉️</div>
+            <h1>Recover a report</h1>
+            <p>
+              Enter the email used during purchase. If a report exists, we’ll send a secure access link.
+            </p>
+            <form class="form-stack" data-form="recover">
+              <label>
+                Purchase email
+                <input type="email" name="recoveryEmail" placeholder="you@example.com" required />
+              </label>
+              <button class="button button-primary button-full" type="submit">Send secure access link</button>
+            </form>
+            <p class="fine-print">
+              Always return the same success message whether or not a report exists, so customer data
+              is not exposed.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VEHICLE SELECTION -->
+      <section class="screen" data-screen="vehicles">
+        <div class="shell app-shell">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Step 1 of 3</p>
+              <h1>Select a vehicle</h1>
+              <p>Choose the Tesla you want to generate a report for.</p>
+            </div>
+            <div class="price-chip">Verified Plus Report · $5</div>
+          </div>
+
+          <div class="vehicle-grid" data-vehicle-grid></div>
+
+          <div class="sticky-continue">
+            <div>
+              <strong data-selected-vehicle-label>No vehicle selected</strong>
+              <span>Year, model, nickname, and VIN ending are shown for clarity.</span>
+            </div>
+            <button class="button button-primary" type="button" data-action="continue-from-vehicles" disabled>
+              Select a vehicle to continue
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXISTING REPORT FOUND -->
+      <section class="screen" data-screen="existingReport">
+        <div class="shell narrow-shell">
+          <div class="panel centered-panel">
+            <div class="icon-circle">✅</div>
+            <p class="eyebrow">Existing report found</p>
+            <h1>You already have a report for this vehicle.</h1>
+            <p>
+              You can view the previously purchased report or buy an updated report with the latest
+              Tesla data.
+            </p>
+            <div class="existing-report-card" data-existing-report-card></div>
+            <div class="button-stack">
+              <button class="button button-primary" type="button" data-action="view-existing-report">View Existing Report</button>
+              <button class="button button-secondary" type="button" data-action="continue-to-checkout">Buy Updated Report — $5</button>
+              <button class="link-button muted" type="button" data-action="show-vehicles">Choose a different vehicle</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHECKOUT -->
+      <section class="screen" data-screen="checkout">
+        <div class="shell checkout-shell">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Step 2 of 3</p>
+              <h1 data-checkout-title>Complete your report</h1>
+              <p data-checkout-subtitle>Enter your email and payment details to generate the report.</p>
+            </div>
+          </div>
+
+          <div class="checkout-grid">
+            <section class="panel checkout-panel" aria-labelledby="checkout-form-title">
+              <h2 id="checkout-form-title">Report delivery</h2>
+              <form class="form-stack" data-form="checkout">
+                <label>
+                  Email for report delivery
+                  <input type="email" name="email" value="seller@example.com" required />
+                </label>
+
+                <div class="promo-row">
+                  <label>
+                    Promo code
+                    <input type="text" name="promo" placeholder="Optional" autocomplete="off" />
+                  </label>
+                  <button class="button button-secondary" type="button" data-action="apply-promo">Apply</button>
+                </div>
+                <p class="promo-message" data-promo-message hidden></p>
+
+                <div class="payment-fields" data-payment-fields>
+                  <label>
+                    Card number
+                    <input inputmode="numeric" placeholder="4242 4242 4242 4242" />
+                  </label>
+                  <div class="two-col">
+                    <label>
+                      Expiration
+                      <input inputmode="numeric" placeholder="12 / 28" />
+                    </label>
+                    <label>
+                      CVC
+                      <input inputmode="numeric" placeholder="123" />
+                    </label>
+                  </div>
+                </div>
+
+                <div class="free-confirmation" data-free-confirmation hidden>
+                  <strong>Your report is free.</strong>
+                  <span>No card required. Confirm your email and generate the report.</span>
+                </div>
+
+                <button class="button button-primary button-full" type="submit" data-checkout-cta>
+                  Pay $5 & Generate Report
+                </button>
+              </form>
+            </section>
+
+            <aside class="panel order-summary" aria-label="Order summary">
+              <h2>Order summary</h2>
+              <div class="summary-vehicle" data-summary-vehicle></div>
+              <div class="receipt-line">
+                <span>Verified Plus Report</span>
+                <strong>$5.00</strong>
+              </div>
+              <div class="receipt-line discount" data-discount-line hidden>
+                <span>Promo discount</span>
+                <strong>−$5.00</strong>
+              </div>
+              <div class="receipt-total">
+                <span>Total</span>
+                <strong data-total-price>$5.00</strong>
+              </div>
+              <div class="secure-note">Secure checkout. Existing reports are checked before payment.</div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- GENERATING -->
+      <section class="screen" data-screen="generating">
+        <div class="shell narrow-shell">
+          <div class="panel centered-panel">
+            <div class="spinner" aria-hidden="true"></div>
+            <p class="eyebrow">Step 3 of 3</p>
+            <h1>Generating your report</h1>
+            <p>
+              This usually takes 20–30 seconds. Keep this page open; we’ll also email the report when it’s ready.
+            </p>
+
+            <ol class="progress-list" data-progress-list>
+              <li data-step="waking"><span></span>Waking vehicle</li>
+              <li data-step="fetching"><span></span>Fetching Tesla data</li>
+              <li data-step="building"><span></span>Building buyer summary</li>
+              <li data-step="complete"><span></span>Finalizing report</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- REPORT READY -->
+      <section class="screen report-screen" data-screen="report">
+        <div class="shell report-shell">
+          <section class="report-hero panel">
+            <div>
+              <p class="eyebrow">Report ready</p>
+              <h1 data-report-title>OUT CHECK Report</h1>
+              <p data-report-subtitle>A plain-English summary appears first, with detailed data below.</p>
+            </div>
+            <div class="report-actions" aria-label="Report actions">
+              <button class="button button-primary" type="button" data-action="copy-report-link">Copy Link</button>
+              <button class="button button-secondary" type="button" data-action="email-report">Email Report</button>
+              <button class="button button-secondary" type="button" data-action="download-report">Save / Share PDF</button>
+            </div>
+          </section>
+
+          <section class="panel buyer-summary" aria-labelledby="buyer-summary-title">
+            <div class="section-heading">
+              <p class="eyebrow">Buyer Summary</p>
+              <h2 id="buyer-summary-title">What matters most</h2>
+            </div>
+            <div class="summary-list" data-buyer-summary></div>
+          </section>
+
+          <section class="panel questions-card" aria-labelledby="questions-title">
+            <div class="section-heading">
+              <p class="eyebrow">Suggested follow-up</p>
+              <h2 id="questions-title">Questions to ask the seller</h2>
+            </div>
+            <ol class="question-list">
+              <li>Can you explain the recent alerts shown in the report?</li>
+              <li>Are all keys included with the vehicle?</li>
+              <li>Has the vehicle had any recent service visits or repairs?</li>
+              <li>Can you confirm why ownership verification shows its current status?</li>
+            </ol>
+          </section>
+
+          <section class="report-details-grid">
+            <article class="panel detail-card">
+              <h3>Vehicle</h3>
+              <dl data-vehicle-detail-list></dl>
+            </article>
+            <article class="panel detail-card">
+              <h3>Battery & charging</h3>
+              <dl>
+                <div><dt>Battery health</dt><dd>83.7%</dd></div>
+                <div><dt>Last charge limit</dt><dd>80%</dd></div>
+                <div><dt>Supercharging</dt><dd>Enabled</dd></div>
+              </dl>
+            </article>
+            <article class="panel detail-card">
+              <h3>Warranty</h3>
+              <dl>
+                <div><dt>Basic warranty</dt><dd>Expired</dd></div>
+                <div><dt>Battery warranty</dt><dd>Expired</dd></div>
+                <div><dt>Service visit</dt><dd>None active</dd></div>
+              </dl>
+            </article>
+            <article class="panel detail-card">
+              <h3>Signals</h3>
+              <dl>
+                <div><dt>Recent alerts</dt><dd>4</dd></div>
+                <div><dt>Keys detected</dt><dd>2</dd></div>
+                <div><dt>Owner verified</dt><dd>Needs review</dd></div>
+              </dl>
+            </article>
+          </section>
+        </div>
+
+        <div class="mobile-share-bar" aria-label="Sticky report actions">
+          <button type="button" data-action="copy-report-link">Copy</button>
+          <button type="button" data-action="email-report">Email</button>
+          <button type="button" data-action="download-report">PDF</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
